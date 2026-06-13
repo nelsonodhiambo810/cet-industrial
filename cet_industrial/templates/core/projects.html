@@ -1,0 +1,567 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Projects &amp; Case Studies | CET Industrial Ltd{% endblock %}
+{% block meta_description %}Case studies from CET Industrial — automation, PLC, robotics, and conveyor projects delivered for Kenya Breweries, Uganda Breweries, and leading East African manufacturers.{% endblock %}
+
+{% block content %}
+
+  <!-- ========== PAGE HERO ========== -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="eyebrow">Work We've Delivered</span>
+          <h1>Projects That Keep<br>Production Running.</h1>
+          <p class="mt-3" style="font-size:1.05rem;">
+            From full automation line upgrades at major breweries to PLC
+            programming and conveyor overhauls at FMCG plants — every project
+            below was delivered on-site, on-spec, by our engineers.
+          </p>
+        </div>
+      </div>
+      <nav aria-label="breadcrumb" class="mt-4">
+        <ol class="breadcrumb" style="background:none;padding:0;font-size:0.8rem;">
+          <li class="breadcrumb-item">
+            <a href="{% url 'home' %}" style="color:var(--grey);text-decoration:none;">Home</a>
+          </li>
+          <li class="breadcrumb-item active" style="color:var(--orange);">Projects</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-lg-0">
+
+        <div class="stat-item">
+          <span class="stat-value">200+</span>
+          <span class="stat-label">Projects Completed</span>
+        </div>
+
+        <div class="stat-divider d-none d-lg-block"></div>
+
+        <div class="stat-item">
+          <span class="stat-value">50+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+
+        <div class="stat-divider d-none d-lg-block"></div>
+
+        <div class="stat-item">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Countries Active</span>
+        </div>
+
+        <div class="stat-divider d-none d-lg-block"></div>
+
+        <div class="stat-item">
+          <span class="stat-value">24/7</span>
+          <span class="stat-label">Post-Install Support</span>
+        </div>
+
+        <div class="stat-divider d-none d-lg-block"></div>
+
+        <div class="stat-item">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Lost-Time Incidents</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROJECTS GRID ========== -->
+  <section class="section-white">
+    <div class="container">
+
+      <div class="row mb-4">
+        <div class="col-lg-7">
+          <span class="eyebrow">Case Studies</span>
+          <h2 class="section-heading">Selected Project Portfolio</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            A representative selection of completed projects across our service
+            lines. Client names are published with permission. Contact us for
+            project references specific to your industry or requirement.
+          </p>
+        </div>
+      </div>
+
+      <!-- DB-driven project grid -->
+      {% if projects %}
+        <div class="row g-4">
+          {% for project in projects %}
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+
+              <div class="case-study-img">
+                {% if project.image %}
+                  <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                {% else %}
+                  <div class="case-study-img-placeholder">
+                    <i class="bi bi-building-gear placeholder-icon"></i>
+                  </div>
+                {% endif %}
+                <span class="case-study-year-badge">{{ project.year }}</span>
+                {% if project.is_featured %}
+                  <span class="case-study-featured-ribbon">Featured</span>
+                {% endif %}
+              </div>
+
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>{{ project.client }}</span>
+                  <span class="meta-sep">·</span>
+                  <span>{{ project.location }}</span>
+                </div>
+                <h3>{{ project.title }}</h3>
+                <p class="summary">{{ project.summary|truncatewords:35 }}</p>
+                <div class="mb-2">
+                  {% for svc in project.services_list %}
+                    <span class="service-tag">{{ svc }}</span>
+                  {% endfor %}
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>{{ project.location }}</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+      <!-- Hardcoded fallback case studies -->
+      {% else %}
+        <div class="row g-4">
+
+          <!-- Case Study 1 — KBL Filling Line -->
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+              <div class="case-study-img">
+                <div class="case-study-img-placeholder">
+                  <i class="bi bi-cpu-fill placeholder-icon"></i>
+                </div>
+                <span class="case-study-year-badge">2023</span>
+                <span class="case-study-featured-ribbon">Featured</span>
+              </div>
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>Kenya Breweries Ltd</span>
+                  <span class="meta-sep">·</span>
+                  <span>Nairobi, Kenya</span>
+                </div>
+                <h3>Krones Filling Line PLC Upgrade &amp; Automation Overhaul</h3>
+                <p class="summary">
+                  Full migration of an ageing Siemens S5 control system to S7-1500
+                  across a high-speed Krones bottle filling line. Scope included new
+                  control panels, field wiring, HMI replacement, and commissioning —
+                  completed during a scheduled 10-day plant shutdown with zero overrun.
+                </p>
+                <div class="mb-2">
+                  <span class="service-tag">PLC Programming</span>
+                  <span class="service-tag">Industrial Automation</span>
+                  <span class="service-tag">HMI Integration</span>
+                  <span class="service-tag">Electrical Engineering</span>
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Nairobi, Kenya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 2 — UBL Conveyor -->
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+              <div class="case-study-img">
+                <div class="case-study-img-placeholder">
+                  <i class="bi bi-arrows-move placeholder-icon"></i>
+                </div>
+                <span class="case-study-year-badge">2022</span>
+                <span class="case-study-featured-ribbon">Featured</span>
+              </div>
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>Uganda Breweries Ltd</span>
+                  <span class="meta-sep">·</span>
+                  <span>Kampala, Uganda</span>
+                </div>
+                <h3>Packaging Hall Conveyor System Replacement &amp; VSD Integration</h3>
+                <p class="summary">
+                  Design, supply, and installation of a complete Regina slat-top
+                  conveyor system across the UBL packaging hall — replacing worn
+                  legacy conveyors and integrating variable speed drives for
+                  synchronised line control. Line OEE improved by 18% post-commissioning.
+                </p>
+                <div class="mb-2">
+                  <span class="service-tag">Conveyor Systems</span>
+                  <span class="service-tag">Drive Technology</span>
+                  <span class="service-tag">Regina Chain</span>
+                  <span class="service-tag">PLC Programming</span>
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Kampala, Uganda</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 3 — FMCG Robot -->
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+              <div class="case-study-img">
+                <div class="case-study-img-placeholder">
+                  <i class="bi bi-robot placeholder-icon"></i>
+                </div>
+                <span class="case-study-year-badge">2023</span>
+              </div>
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>Major FMCG Manufacturer</span>
+                  <span class="meta-sep">·</span>
+                  <span>Nairobi, Kenya</span>
+                </div>
+                <h3>End-of-Line Palletising Robot Cell — FMCG Packaging Plant</h3>
+                <p class="summary">
+                  Integration of an industrial palletising robot at the end of a
+                  high-throughput FMCG packaging line. Scope included robot cell
+                  design, safety guarding, PLC interlocking, pallet pattern
+                  programming, and operator training. Cycle time reduced by 40%
+                  versus manual palletising.
+                </p>
+                <div class="mb-2">
+                  <span class="service-tag">Industrial Robots</span>
+                  <span class="service-tag">Robot Programming</span>
+                  <span class="service-tag">Safety Guarding</span>
+                  <span class="service-tag">PLC Integration</span>
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Nairobi, Kenya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 4 — Food Plant Pneumatics -->
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+              <div class="case-study-img">
+                <div class="case-study-img-placeholder">
+                  <i class="bi bi-wind placeholder-icon"></i>
+                </div>
+                <span class="case-study-year-badge">2022</span>
+              </div>
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>Food Processing Plant</span>
+                  <span class="meta-sep">·</span>
+                  <span>Thika, Kenya</span>
+                </div>
+                <h3>FESTO Pneumatic System Overhaul — Food Processing Line</h3>
+                <p class="summary">
+                  Comprehensive pneumatic system audit and overhaul of a food
+                  processing line experiencing repeated actuator failures and
+                  excessive air consumption. Replaced legacy components with
+                  FESTO DSBC and ADN cylinders, new valve islands, and an
+                  upgraded FRL bank — reducing compressed air consumption by 30%.
+                </p>
+                <div class="mb-2">
+                  <span class="service-tag">Pneumatics</span>
+                  <span class="service-tag">FESTO Systems</span>
+                  <span class="service-tag">System Audit</span>
+                  <span class="service-tag">Energy Optimisation</span>
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Thika, Kenya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 5 — Manufacturing Drive Retrofit -->
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+              <div class="case-study-img">
+                <div class="case-study-img-placeholder">
+                  <i class="bi bi-gear-wide-connected placeholder-icon"></i>
+                </div>
+                <span class="case-study-year-badge">2021</span>
+              </div>
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>Industrial Manufacturer</span>
+                  <span class="meta-sep">·</span>
+                  <span>Athi River, Kenya</span>
+                </div>
+                <h3>Variable Speed Drive Retrofit — 22-Motor Production Plant</h3>
+                <p class="summary">
+                  Supply and installation of 22 Siemens Sinamics variable speed
+                  drives across a manufacturing plant running fixed-speed motors
+                  with poor energy efficiency. Includes drive parameter setting,
+                  PLC integration via Profibus, and operator training. Energy
+                  cost reduction of approximately 25% achieved within 6 months.
+                </p>
+                <div class="mb-2">
+                  <span class="service-tag">Drive Technology</span>
+                  <span class="service-tag">Siemens Sinamics</span>
+                  <span class="service-tag">PLC Integration</span>
+                  <span class="service-tag">Energy Saving</span>
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Athi River, Kenya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 6 — KHS Spare Parts & Maintenance -->
+          <div class="col-md-6 col-lg-4">
+            <div class="case-study-card">
+              <div class="case-study-img">
+                <div class="case-study-img-placeholder">
+                  <i class="bi bi-tools placeholder-icon"></i>
+                </div>
+                <span class="case-study-year-badge">2023</span>
+              </div>
+              <div class="case-study-body">
+                <div class="case-study-meta">
+                  <span>Kenya Breweries Ltd</span>
+                  <span class="meta-sep">·</span>
+                  <span>Nairobi, Kenya</span>
+                </div>
+                <h3>KHS Packaging Line Maintenance Contract &amp; Parts Supply</h3>
+                <p class="summary">
+                  Ongoing annual maintenance contract covering four KHS Innofill
+                  and Innopack lines at a major Kenyan brewery — including monthly
+                  preventive maintenance visits, 24/7 emergency callout cover,
+                  and guaranteed 4-hour response SLA. In-country parts stock
+                  eliminates the need for emergency overseas procurement.
+                </p>
+                <div class="mb-2">
+                  <span class="service-tag">Maintenance Contract</span>
+                  <span class="service-tag">KHS Lines</span>
+                  <span class="service-tag">Spare Parts</span>
+                  <span class="service-tag">24/7 Support</span>
+                </div>
+                <div class="case-study-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Nairobi, Kenya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /fallback row -->
+      {% endif %}
+
+    </div>
+  </section>
+
+  <!-- ========== OUR APPROACH ========== -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="row align-items-start g-5">
+
+        <div class="col-lg-5">
+          <span class="eyebrow">How We Work</span>
+          <h2 class="section-heading light">What Makes a CET Project Different</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            Most industrial contractors in East Africa can install equipment.
+            Far fewer can design the system, programme the control logic,
+            source the exact OEM spare part, and then service the installation
+            for years afterwards — from a local office, without flying an
+            engineer in from Europe.
+          </p>
+          <p style="color:var(--grey);">
+            That is what CET Industrial offers. One partner, full accountability,
+            from feasibility to long-term maintenance.
+          </p>
+          <a href="{% url 'contact' %}" class="btn-cet-primary mt-2 d-inline-block">
+            Discuss Your Project <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-6 offset-lg-1">
+          <div class="method-item">
+            <div class="method-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <div class="method-body">
+              <h4>Site Visit Before Any Proposal</h4>
+              <p>
+                We do not quote from a description. Our engineer visits your plant,
+                inspects the existing systems, and understands the operational
+                constraints before we put a number on paper.
+              </p>
+            </div>
+          </div>
+
+          <div class="method-item">
+            <div class="method-icon">
+              <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div class="method-body">
+              <h4>Detailed Engineering Proposals</h4>
+              <p>
+                Every CET proposal includes a full scope of work, bill of
+                materials with part numbers, project timeline, and a fixed
+                price — so procurement approvals are clean and there are no
+                surprise variations.
+              </p>
+            </div>
+          </div>
+
+          <div class="method-item">
+            <div class="method-icon">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <div class="method-body">
+              <h4>Shutdown Window Discipline</h4>
+              <p>
+                Brewing and FMCG plants run on tight maintenance windows. We plan
+                our installations around your production schedule and treat the
+                agreed shutdown window as a hard deadline — not a target.
+              </p>
+            </div>
+          </div>
+
+          <div class="method-item">
+            <div class="method-icon">
+              <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div class="method-body">
+              <h4>Commissioning Against Agreed Criteria</h4>
+              <p>
+                We do not consider a project closed until the system has been
+                tested against agreed acceptance criteria, signed off by your
+                team, and operators have been trained on its operation.
+              </p>
+            </div>
+          </div>
+
+          <div class="method-item">
+            <div class="method-icon">
+              <i class="bi bi-headset"></i>
+            </div>
+            <div class="method-body">
+              <h4>Post-Commissioning Support</h4>
+              <p>
+                Every installation comes with a defects liability period and
+                access to our support line. Maintenance contracts ensure the
+                same engineers who built your system are available to keep
+                it running.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTORS WE SERVE ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Sectors</span>
+          <h2 class="section-heading">Industries We've Worked In</h2>
+          <hr class="heading-rule">
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-sm-6 col-lg-3">
+          <div style="border-left:3px solid var(--orange);padding-left:1.25rem;">
+            <i class="bi bi-cup-straw text-orange fs-4 d-block mb-2"></i>
+            <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">
+              Brewing &amp; Beverages
+            </h5>
+            <p style="font-size:0.875rem;color:#4a5568;margin:0;">
+              Filling, labelling, pasteurising, and packaging lines for breweries
+              and soft drink producers. Major clients: Kenya Breweries Ltd,
+              Uganda Breweries Ltd.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div style="border-left:3px solid var(--orange);padding-left:1.25rem;">
+            <i class="bi bi-box2-fill text-orange fs-4 d-block mb-2"></i>
+            <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">
+              FMCG &amp; Packaging
+            </h5>
+            <p style="font-size:0.875rem;color:#4a5568;margin:0;">
+              High-speed packaging, end-of-line palletising, and conveyor
+              automation for fast-moving consumer goods manufacturers across
+              Kenya and Uganda.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div style="border-left:3px solid var(--orange);padding-left:1.25rem;">
+            <i class="bi bi-egg-fried text-orange fs-4 d-block mb-2"></i>
+            <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">
+              Food Processing
+            </h5>
+            <p style="font-size:0.875rem;color:#4a5568;margin:0;">
+              Hygienic automation and pneumatic systems for food production
+              environments — HACCP-compatible installations using food-grade
+              materials throughout.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div style="border-left:3px solid var(--orange);padding-left:1.25rem;">
+            <i class="bi bi-building-gear text-orange fs-4 d-block mb-2"></i>
+            <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">
+              General Manufacturing
+            </h5>
+            <p style="font-size:0.875rem;color:#4a5568;margin:0;">
+              Drive technology, PLC upgrades, and electrical engineering
+              for cement, chemicals, plastics, and heavy manufacturing
+              plants across East Africa.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2>Have a Project in Mind?</h2>
+          <p>
+            Tell us what you are trying to achieve — whether it is a full
+            automation line, a PLC upgrade, or a spare parts contract. Our
+            engineers will assess it and come back with a clear recommendation.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="{% url 'contact' %}" class="btn-cta-white">
+            Start the Conversation <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

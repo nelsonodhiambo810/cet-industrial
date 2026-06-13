@@ -1,0 +1,419 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CET Industrial Ltd | Automation & Engineering Solutions — East Africa{% endblock %}
+{% block meta_description %}CET Industrial delivers world-class industrial automation, PLC programming, robotic systems, and spare parts supply across Kenya, Uganda and East Africa. Est. 1974.{% endblock %}
+
+{% block content %}
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 hero-content">
+
+          <div class="hero-tagline">Est. 1974 — German Engineering</div>
+
+          <h1>
+            Precision<br>
+            Automation<em>/</em><br>
+            East Africa.
+          </h1>
+
+          <p class="hero-sub">
+            CET Industrial delivers industrial automation, PLC systems, robotic
+            integration, and OEM spare parts to manufacturers across Kenya and
+            Uganda — backed by five decades of German engineering excellence.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="{% url 'services' %}" class="btn-cet-primary">
+              Our Services <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a href="{% url 'contact' %}" class="btn-cet-outline">
+              Request a Quote
+            </a>
+          </div>
+
+          <!-- Stats row -->
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">50+</div>
+              <div class="hero-stat-label">Years in Operation</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">3</div>
+              <div class="hero-stat-label">Country Branches</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">200+</div>
+              <div class="hero-stat-label">Projects Delivered</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">24/7</div>
+              <div class="hero-stat-label">Technical Support</div>
+            </div>
+          </div>
+
+        </div><!-- /col -->
+
+        <!-- Right — trust signals panel -->
+        <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+          <div style="
+            background: rgba(28,46,64,0.7);
+            border: 1px solid rgba(168,178,189,0.15);
+            border-radius: 4px;
+            padding: 2rem;
+            max-width: 340px;
+            width: 100%;
+            backdrop-filter: blur(4px);
+          ">
+            <p class="eyebrow mb-3">Certified Partners</p>
+            <div class="d-flex flex-column gap-2 mb-4">
+              <div class="partner-badge"><span class="dot"></span>FESTO Authorised Distributor</div>
+              <div class="partner-badge"><span class="dot"></span>Regina Chain Systems Partner</div>
+              <div class="partner-badge"><span class="dot"></span>Krones Spare Parts Stockist</div>
+              <div class="partner-badge"><span class="dot"></span>KHS Parts &amp; Service</div>
+            </div>
+
+            <p class="eyebrow mt-3 mb-2">Key Clients</p>
+            <div style="border-top: 1px solid rgba(168,178,189,0.12); padding-top: 1rem;">
+              <div style="
+                font-family: var(--font-display);
+                font-size: 1rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                color: rgba(245,245,240,0.5);
+                text-transform: uppercase;
+                line-height: 2;
+              ">
+                Kenya Breweries Ltd<br>
+                Uganda Breweries Ltd<br>
+                &amp; Major FMCG Plants
+              </div>
+            </div>
+
+            <div style="
+              margin-top: 1.5rem;
+              padding-top: 1.5rem;
+              border-top: 1px solid rgba(168,178,189,0.12);
+              font-family: var(--font-mono);
+              font-size: 0.7rem;
+              letter-spacing: 0.12em;
+              color: rgba(168,178,189,0.5);
+              text-transform: uppercase;
+            ">
+              HQ: Ruiru, Nairobi &bull; Eastern Bypass
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ========== CLIENT STRIP ========== -->
+  <div class="client-strip">
+    <div class="container">
+      <p class="client-strip-label">Trusted by leading manufacturers in East Africa</p>
+      <div class="client-logos">
+        <span class="client-logo-name">Kenya Breweries</span>
+        <span class="client-logo-name">Uganda Breweries</span>
+        <span class="client-logo-name">Krones AG</span>
+        <span class="client-logo-name">KHS Group</span>
+        <span class="client-logo-name">FESTO</span>
+        <span class="client-logo-name">Regina</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SERVICES OVERVIEW ========== -->
+  <section class="section-dark">
+    <div class="container">
+
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">What We Do</span>
+          <h2 class="section-heading light">
+            End-to-End Industrial<br>
+            Engineering Solutions
+          </h2>
+          <hr class="heading-rule">
+          <p style="color: var(--grey); max-width: 480px;">
+            From initial automation feasibility studies through to full
+            installation, commissioning, and ongoing maintenance — CET
+            Industrial is your single-source partner for industrial engineering
+            in East Africa.
+          </p>
+        </div>
+        <div class="col-lg-6 d-flex align-items-end justify-content-lg-end mt-4 mt-lg-0">
+          <a href="{% url 'services' %}" class="btn-cet-outline">
+            View All Services <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="bi bi-cpu-fill"></i></div>
+            <h3>Industrial Automation</h3>
+            <p>Complete automation of production lines — from concept through
+               commissioning — using proven control architectures and field
+               instrumentation.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="bi bi-diagram-3-fill"></i></div>
+            <h3>PLC Programming</h3>
+            <p>Siemens S7, Allen-Bradley, and Omron PLC programming, integration,
+               and legacy system migration for food, beverage, and process plants.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="bi bi-robot"></i></div>
+            <h3>Industrial Robots</h3>
+            <p>Robotic arm integration, palletising systems, and collaborative robot
+               (cobot) deployment for packaging, assembly, and material handling.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="bi bi-arrows-move"></i></div>
+            <h3>Conveyor Systems</h3>
+            <p>Design, supply, and installation of belt, roller, and chain conveyor
+               systems for beverage, packaging, and food processing plants.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="bi bi-wind"></i></div>
+            <h3>Pneumatics</h3>
+            <p>FESTO-authorised pneumatic system design, installation, and maintenance
+               including cylinders, valves, FRLs, and air preparation units.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="bi bi-gear-wide-connected"></i></div>
+            <h3>Drive Technology</h3>
+            <p>Variable speed drives, servo systems, and motor control solutions —
+               supply, installation, parameter setting, and commissioning.</p>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ========== WHY CET ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-5">
+          <span class="eyebrow">Why CET Industrial</span>
+          <h2 class="section-heading">
+            The Engineering Partner
+            Your Plant Deserves
+          </h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            Factory downtime costs money every minute. Procurement managers
+            across East Africa trust CET Industrial because we combine genuine
+            German engineering rigour with local presence, fast parts delivery,
+            and engineers who speak your plant's language.
+          </p>
+          <a href="{% url 'about' %}" class="btn-cet-primary mt-3">
+            Our Story <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="row g-3">
+
+            {% for item in why_items %}
+            <div class="col-sm-6">
+              <div style="
+                background: var(--light);
+                border: 1px solid #e0e0d8;
+                border-radius: 3px;
+                padding: 1.5rem;
+              ">
+                <i class="{{ item.icon }} text-orange fs-4 mb-2 d-block"></i>
+                <h5 style="font-size:1.05rem; font-family: var(--font-display); font-weight:700;">{{ item.title }}</h5>
+                <p style="font-size:0.875rem; color:#4a5568; margin:0;">{{ item.body }}</p>
+              </div>
+            </div>
+            {% empty %}
+
+            <div class="col-sm-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.5rem;">
+                <i class="bi bi-shield-check text-orange fs-4 mb-2 d-block"></i>
+                <h5 style="font-size:1.05rem;font-family:var(--font-display);font-weight:700;">German Quality Standard</h5>
+                <p style="font-size:0.875rem;color:#4a5568;margin:0;">Every installation follows DIN and IEC standards — the same rigour as our parent company in Germany.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.5rem;">
+                <i class="bi bi-lightning-charge-fill text-orange fs-4 mb-2 d-block"></i>
+                <h5 style="font-size:1.05rem;font-family:var(--font-display);font-weight:700;">Fastest Parts in EA</h5>
+                <p style="font-size:0.875rem;color:#4a5568;margin:0;">In-country stock of Krones, KHS, and FESTO parts. No waiting 6 weeks for a shipment from Europe.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.5rem;">
+                <i class="bi bi-people-fill text-orange fs-4 mb-2 d-block"></i>
+                <h5 style="font-size:1.05rem;font-family:var(--font-display);font-weight:700;">Local Engineers On-Site</h5>
+                <p style="font-size:0.875rem;color:#4a5568;margin:0;">Nairobi-based engineers who can be at your plant within hours, not days — Kenya and Uganda covered.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.5rem;">
+                <i class="bi bi-headset text-orange fs-4 mb-2 d-block"></i>
+                <h5 style="font-size:1.05rem;font-family:var(--font-display);font-weight:700;">24/7 Technical Support</h5>
+                <p style="font-size:0.875rem;color:#4a5568;margin:0;">Production doesn't stop at 5 PM. Our support line is staffed around the clock for critical breakdowns.</p>
+              </div>
+            </div>
+
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS PREVIEW ========== -->
+  {% if featured_projects %}
+  <section class="section-light" style="background:#f0f0eb;">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Case Studies</span>
+          <h2 class="section-heading">Work We've Delivered</h2>
+          <hr class="heading-rule">
+        </div>
+        <div class="col-lg-6 d-flex align-items-end justify-content-lg-end mt-3 mt-lg-0">
+          <a href="{% url 'projects' %}" class="btn-cet-primary">
+            All Projects <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+      <div class="row g-4">
+        {% for project in featured_projects %}
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-card-img">
+              {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+              {% else %}
+                <span class="project-card-img-placeholder">{{ project.client|first }}</span>
+              {% endif %}
+            </div>
+            <div class="project-card-body">
+              <span class="project-client-tag">{{ project.client }} &bull; {{ project.year }}</span>
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.summary|truncatewords:28 }}</p>
+              <div class="mt-3">
+                {% for svc in project.services_list %}
+                  <span class="service-tag">{{ svc }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ========== SPARE PARTS HIGHLIGHT ========== -->
+  <section class="section-steel">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Spare Parts &amp; Components</span>
+          <h2 class="section-heading light">
+            OEM Parts. In Stock.<br>
+            Ready to Ship.
+          </h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            CET Industrial stocks genuine spare parts for Krones and KHS
+            packaging lines, plus the full FESTO pneumatics range and Regina
+            chain systems — all available from our Ruiru warehouse. No
+            clearance delays. No counterfeit risk.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="partner-badge"><span class="dot"></span>Krones</span>
+            <span class="partner-badge"><span class="dot"></span>KHS</span>
+            <span class="partner-badge"><span class="dot"></span>FESTO</span>
+            <span class="partner-badge"><span class="dot"></span>Regina</span>
+          </div>
+          <a href="{% url 'products' %}" class="btn-cet-primary mt-4 d-inline-block">
+            Browse Parts Catalogue <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="col-lg-6">
+          <!-- Technical spec display -->
+          <div style="
+            background: rgba(13,27,42,0.5);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 1.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--grey);
+            line-height: 2;
+          ">
+            <div style="color:var(--orange); margin-bottom:0.75rem; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;">
+              // Parts Categories Available
+            </div>
+            <div>─ Krones Filling &amp; Labelling Machine Parts</div>
+            <div>─ KHS Packaging Line Components</div>
+            <div>─ FESTO Cylinders, Valves &amp; FRL Units</div>
+            <div>─ Regina Conveyor Chain &amp; Sprockets</div>
+            <div>─ Variable Speed Drives &amp; Inverters</div>
+            <div>─ PLC I/O Modules &amp; HMI Panels</div>
+            <div>─ Sensors, Encoders &amp; Proximity Switches</div>
+            <div>─ Safety Equipment &amp; PPE</div>
+            <div style="margin-top:1rem; color:rgba(168,178,189,0.4);">
+              ── In-country stock. Same-day dispatch Nairobi. ──
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2>Ready to Automate Your Production Line?</h2>
+          <p>
+            Talk to our engineers. We assess your plant, recommend the right
+            solution, and back it with full local support across East Africa.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="{% url 'contact' %}" class="btn-cta-white">
+            Start the Conversation <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

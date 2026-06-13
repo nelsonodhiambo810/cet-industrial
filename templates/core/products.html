@@ -1,0 +1,803 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Products &amp; Spare Parts | CET Industrial Ltd — Krones, KHS, FESTO, Regina{% endblock %}
+{% block meta_description %}Browse CET Industrial's spare parts catalogue — genuine Krones, KHS, FESTO, and Regina components stocked in Nairobi for same-day dispatch across East Africa.{% endblock %}
+
+{% block content %}
+
+  <!-- ========== PAGE HERO ========== -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="eyebrow">Parts &amp; Components Catalogue</span>
+          <h1>Genuine OEM Parts.<br>In Stock. Ready Now.</h1>
+          <p class="mt-3" style="font-size:1.05rem;">
+            Krones, KHS, FESTO, and Regina components — stocked at our Ruiru
+            warehouse and available for same-day dispatch across Kenya and Uganda.
+            Every part is genuine OEM. No counterfeits. No waiting on Europe.
+          </p>
+        </div>
+      </div>
+      <nav aria-label="breadcrumb" class="mt-4">
+        <ol class="breadcrumb" style="background:none;padding:0;font-size:0.8rem;">
+          <li class="breadcrumb-item">
+            <a href="{% url 'home' %}" style="color:var(--grey);text-decoration:none;">Home</a>
+          </li>
+          <li class="breadcrumb-item active" style="color:var(--orange);">Products</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========== FILTER BAR + CATALOGUE ========== -->
+  <section class="section-white">
+    <div class="container">
+
+      <!-- Filter bar -->
+      <form method="GET" action="{% url 'products' %}">
+        <div class="filter-bar mb-4">
+          <div class="row align-items-end g-3">
+
+            <div class="col-12">
+              <p class="eyebrow mb-2" style="color:var(--grey-dark);">Filter Catalogue</p>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+              <label class="form-label" style="font-size:0.8rem;font-weight:600;color:#374151;">
+                Brand
+              </label>
+              <select name="brand" class="form-select">
+                <option value="">All Brands</option>
+                {% for value, label in brand_choices %}
+                  <option value="{{ value }}"
+                    {% if brand_filter == value %}selected{% endif %}>
+                    {{ label }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+              <label class="form-label" style="font-size:0.8rem;font-weight:600;color:#374151;">
+                Category
+              </label>
+              <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                {% for value, label in category_choices %}
+                  <option value="{{ value }}"
+                    {% if category_filter == value %}selected{% endif %}>
+                    {{ label }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-auto">
+              <button type="submit" class="btn-filter">
+                <i class="bi bi-funnel me-1"></i> Filter
+              </button>
+            </div>
+
+            {% if brand_filter or category_filter %}
+            <div class="col-auto">
+              <a href="{% url 'products' %}" class="btn-reset">
+                <i class="bi bi-x me-1"></i> Clear
+              </a>
+            </div>
+            {% endif %}
+
+          </div>
+
+          <!-- Active filters display -->
+          {% if brand_filter or category_filter %}
+          <div class="mt-3 d-flex flex-wrap align-items-center gap-2">
+            <span style="font-size:0.78rem;color:var(--grey-dark);">Active filters:</span>
+            {% if brand_filter %}
+              <a href="?{% if category_filter %}category={{ category_filter }}{% endif %}"
+                 class="active-filter-tag">
+                Brand: {{ brand_filter|upper }}
+                <span class="remove-x">&times;</span>
+              </a>
+            {% endif %}
+            {% if category_filter %}
+              <a href="?{% if brand_filter %}brand={{ brand_filter }}{% endif %}"
+                 class="active-filter-tag">
+                Category: {{ category_filter|title|cut:"_" }}
+                <span class="remove-x">&times;</span>
+              </a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+        </div>
+      </form>
+
+      <!-- Result count -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="result-count">
+          {% if products %}
+            {{ products|length }} item{{ products|length|pluralize }} found
+          {% else %}
+            No items match current filters
+          {% endif %}
+        </span>
+        <span style="font-size:0.8rem;color:var(--grey-dark);">
+          <i class="bi bi-info-circle me-1"></i>
+          Can't find a part?
+          <a href="{% url 'contact' %}" style="color:var(--orange);text-decoration:none;">
+            Send us the part number →
+          </a>
+        </span>
+      </div>
+
+      <!-- ── DB-populated products grid ── -->
+      {% if products %}
+        <div class="row g-4">
+          {% for product in products %}
+          <div class="col-sm-6 col-lg-4">
+            <div class="product-card">
+
+              {% if product.image %}
+              <div style="height:160px;overflow:hidden;border-radius:2px;margin-bottom:1rem;background:var(--light);">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                     style="width:100%;height:100%;object-fit:cover;">
+              </div>
+              {% endif %}
+
+              <span class="product-brand-tag">{{ product.get_brand_display }}</span>
+              <h4 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+                          color:var(--navy);margin-bottom:0.4rem;">
+                {{ product.name }}
+              </h4>
+
+              {% if product.part_number %}
+              <div class="product-part-number">
+                <i class="bi bi-upc me-1"></i>Part No: {{ product.part_number }}
+              </div>
+              {% endif %}
+
+              <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                {{ product.description|truncatewords:20 }}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="stock-indicator">
+                  <span class="stock-dot {% if product.in_stock %}in-stock{% else %}out-stock{% endif %}"></span>
+                  <span style="color:{% if product.in_stock %}#166534{% else %}#991b1b{% endif %};">
+                    {% if product.in_stock %}In Stock{% else %}Order Required{% endif %}
+                  </span>
+                </div>
+                <a href="{% url 'contact' %}?subject=spare_parts"
+                   style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">
+                  Enquire <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+      <!-- ── Empty state when filters return nothing ── -->
+      {% elif brand_filter or category_filter %}
+        <div class="empty-state">
+          <i class="bi bi-box-seam"></i>
+          <h4>No Parts Found</h4>
+          <p>
+            No catalogue items match those filters right now. Our full stock
+            is broader than what's listed — send us the part number or
+            description and we'll check availability.
+          </p>
+          <a href="{% url 'contact' %}" class="btn-cet-primary me-2">Request a Part</a>
+          <a href="{% url 'products' %}" class="btn-cet-outline"
+             style="color:var(--navy);border-color:rgba(13,27,42,0.3);">
+            Clear Filters
+          </a>
+        </div>
+
+      <!-- ── Fallback catalogue — shown when DB has no Product records yet ── -->
+      {% else %}
+        <div class="row mb-4">
+          <div class="col-12">
+            <div style="background:rgba(244,124,32,0.06);border:1px solid rgba(244,124,32,0.2);
+                        border-radius:3px;padding:0.85rem 1.25rem;font-size:0.85rem;color:#92400e;">
+              <i class="bi bi-info-circle me-2"></i>
+              <strong>Representative catalogue.</strong>
+              Contact us to confirm current stock levels or enquire about a specific part number.
+            </div>
+          </div>
+        </div>
+
+        <!-- KRONES -->
+        <div class="mb-5">
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+                     color:var(--navy);border-bottom:2px solid var(--orange);
+                     padding-bottom:0.5rem;margin-bottom:1.5rem;">
+            Krones <span style="font-size:1rem;font-weight:400;color:#6c757d;">
+              — Filling &amp; Labelling Machine Parts
+            </span>
+          </h3>
+          <div class="row g-3">
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Krones</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Labeller Glue Roller Assembly
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KRO-LBL-GRA-001</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Hot-melt glue roller assembly for Krones Autocol and Contiroll labelling machines. Suits standard and contour label application.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Krones</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Filling Valve Seal Kit
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KRO-FIL-VSK-220</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Complete seal and O-ring kit for Krones Volumetic and Monoblock filling valves. Food-grade EPDM material. Pack of 10.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Krones</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Starwheel &amp; Infeed Guide Set
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KRO-STR-IGS-330</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Nylon starwheel and infeed guide set for Krones Contiform and Bloc systems. Available for 0.33L, 0.5L, and 1.0L bottle formats.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Krones</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Capper Head Seal &amp; Spring Kit
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KRO-CAP-SSK-115</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Capper head seal and return spring kit for Krones rotary cappers. Reduces capping torque variation and extends head service life.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Krones</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Conveyor Chain Lubrication Nozzle
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KRO-CNV-LNZ-080</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Stainless steel lubrication nozzle for Krones conveyor systems. Compatible with dry and wet chain lubrication units. Pack of 5.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Krones</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Pressure Gauge — Rinser Block
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KRO-RNS-PGU-044</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  0–6 bar glycerine-filled pressure gauge for Krones bottle rinsing blocks. Stainless wetted parts. 1/4" BSP bottom connection.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot out-stock"></span>
+                    <span style="color:#991b1b;">Order Required</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /krones row -->
+        </div>
+
+        <!-- KHS -->
+        <div class="mb-5">
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+                     color:var(--navy);border-bottom:2px solid var(--orange);
+                     padding-bottom:0.5rem;margin-bottom:1.5rem;">
+            KHS <span style="font-size:1rem;font-weight:400;color:#6c757d;">
+              — Packaging Line Components
+            </span>
+          </h3>
+          <div class="row g-3">
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">KHS</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Filler Bowl Gasket Set
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KHS-FIL-BGS-210</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Complete filler bowl gasket set for KHS Innofill and Innopro filling machines. FDA-compliant silicone. All sizes available.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">KHS</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Shrink Tunnel Heating Element
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KHS-SHR-HEL-305</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Infrared heating element for KHS Innopack shrink tunnel. 230V / 2000W. Drop-in replacement. Includes terminal block connectors.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">KHS</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Crown Cork Sorter Belt
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>KHS-CRP-SBT-410</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Polyurethane crown cork sorting belt for KHS cappers. Antistatic grade. Supplied as cut-to-length rolls or finished loops.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /khs row -->
+        </div>
+
+        <!-- FESTO -->
+        <div class="mb-5">
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+                     color:var(--navy);border-bottom:2px solid var(--orange);
+                     padding-bottom:0.5rem;margin-bottom:1.5rem;">
+            FESTO <span style="font-size:1rem;font-weight:400;color:#6c757d;">
+              — Pneumatic Components (Authorised Distributor)
+            </span>
+          </h3>
+          <div class="row g-3">
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">FESTO</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Double-Acting Cylinder — DSBC Series
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>FES-CYL-DSBC-063</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  FESTO DSBC double-acting round cylinder, 63mm bore. ISO 15552 compliant. Available in 50–500mm stroke. In-country stock.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">FESTO</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  5/2-Way Solenoid Valve — MVHE Series
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>FES-VLV-MVHE-52</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  FESTO 5/2-way monostable solenoid valve, 24V DC, G1/8 to G1/2 port. ISO 5599-1 valve island compatible. Manual override included.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">FESTO</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  FRL Unit — Filter-Regulator-Lubricator
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>FES-FRL-LFR-D40</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  FESTO LFR-D series modular FRL unit, 40mm, G3/8–G3/4. 5–16 bar. 40μm filter element. Includes pressure gauge and semi-auto drain.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">FESTO</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Compact Cylinder — ADN Series
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>FES-CYL-ADN-032</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  FESTO ADN compact cylinder, 32mm bore, ISO 21287. Available 10–200mm stroke. Stainless front nose and end-of-stroke cushioning.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">FESTO</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Cylinder Seal Kit — DSBC 63–125mm
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>FES-SEL-DSBC-SK1</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Genuine FESTO replacement seal kit for DSBC cylinders, 63–125mm bore. Includes piston seals, rod seals, and wiper rings.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">FESTO</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Proximity Switch — SME-8 Series
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>FES-SNS-SME8-DC</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  FESTO SME-8 magnetic proximity switch for T-slot cylinder mounting. 24V DC, NPN/PNP selectable. IP67. 0.5m cable or M8 connector.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /festo row -->
+        </div>
+
+        <!-- REGINA -->
+        <div class="mb-3">
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+                     color:var(--navy);border-bottom:2px solid var(--orange);
+                     padding-bottom:0.5rem;margin-bottom:1.5rem;">
+            Regina <span style="font-size:1rem;font-weight:400;color:#6c757d;">
+              — Conveyor Chain &amp; Drive Components
+            </span>
+          </h3>
+          <div class="row g-3">
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Regina</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Slat-Top Conveyor Chain — RT882 Series
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>REG-CHN-RT882-TAB</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Regina RT882 side-flexing slat-top chain for beverage conveyor lines. Food-grade acetal. Pitch 25.4mm. Supplied per metre.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Regina</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Drive Chain — RS Series (ANSI / ISO)
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>REG-CHN-RS50-10M</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Regina RS50 (10A) standard roller chain. ISO 606 compliant. 10-metre rolls. Sizes RS25 through RS160 available from stock.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="product-card">
+                <span class="product-brand-tag">Regina</span>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;">
+                  Sprocket — Bore-to-Size RS50
+                </h4>
+                <div class="product-part-number"><i class="bi bi-upc me-1"></i>REG-SPR-RS50-BTS</div>
+                <p style="font-size:0.85rem;color:#4a5568;margin:0.75rem 0 1rem;line-height:1.55;">
+                  Regina RS50 finished bore sprocket. Steel or cast iron. 9T to 114T available. Keyway and set screw machined to your bore size.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="stock-indicator">
+                    <span class="stock-dot in-stock"></span>
+                    <span style="color:#166534;">In Stock</span>
+                  </div>
+                  <a href="{% url 'contact' %}?subject=spare_parts" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:600;">Enquire <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /regina row -->
+        </div>
+
+      {% endif %}
+      <!-- end products / fallback -->
+
+    </div>
+  </section>
+
+  <!-- ========== BRAND SPOTLIGHTS ========== -->
+  <section class="section-light" style="background:#f0f0eb;">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Our Suppliers</span>
+          <h2 class="section-heading">Brands We Stock &amp; Support</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            Every brand in our catalogue is one we are formally authorised to
+            distribute or are certified stockists for — so you get genuine
+            parts with full traceability, not grey-market substitutes.
+          </p>
+        </div>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="brand-spotlight-card">
+            <div class="brand-spotlight-name">Krones</div>
+            <span class="partner-type">Spare Parts Stockist</span>
+            <p>Filling, labelling, and packaging machine components for Krones Volumetic, Contiform, Autocol, and Bloc systems — in stock in Nairobi.</p>
+            <ul class="brand-category-list">
+              <li>Filling valve components</li>
+              <li>Labelling machine parts</li>
+              <li>Starwheels and format parts</li>
+              <li>Conveyor and lubrication parts</li>
+              <li>Capper heads and seals</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="brand-spotlight-card">
+            <div class="brand-spotlight-name">KHS</div>
+            <span class="partner-type">Spare Parts Stockist</span>
+            <p>Components for KHS Innofill, Innopro, Innopack, and Innoclean lines — serving the beverage and food industries across East Africa.</p>
+            <ul class="brand-category-list">
+              <li>Filler and capper seals</li>
+              <li>Shrink tunnel elements</li>
+              <li>Crown cork handling parts</li>
+              <li>Pasteuriser components</li>
+              <li>Conveyor belts and drives</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="brand-spotlight-card">
+            <div class="brand-spotlight-name">FESTO</div>
+            <span class="partner-type">Authorised Distributor</span>
+            <p>Full FESTO pneumatic product range — cylinders, valves, FRL units, sensors, electric drives, and process valves. Sized and specified by our engineers.</p>
+            <ul class="brand-category-list">
+              <li>Cylinders — DSBC, ADN, DNC</li>
+              <li>Solenoid valves and islands</li>
+              <li>FRL and air preparation</li>
+              <li>Proportional valves</li>
+              <li>Position sensors and switches</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="brand-spotlight-card">
+            <div class="brand-spotlight-name">Regina</div>
+            <span class="partner-type">Authorised Partner</span>
+            <p>Precision conveyor and drive chain for food, beverage, and packaging applications — supplied cut-to-length with matching sprockets and accessories.</p>
+            <ul class="brand-category-list">
+              <li>Slat-top conveyor chain</li>
+              <li>Standard roller chain (ANSI/ISO)</li>
+              <li>Stainless steel chain</li>
+              <li>Sprockets — bore to size</li>
+              <li>Chain tensioners and guides</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW TO ORDER ========== -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-5">
+          <span class="eyebrow">Ordering</span>
+          <h2 class="section-heading light">Three Steps to Get the Part You Need</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            You do not need to fill in an online form. Send us the part number,
+            a description, or even a photo of the failed component — our parts
+            team will identify it, confirm availability, and quote within one
+            business day.
+          </p>
+          <a href="{% url 'contact' %}" class="btn-cet-primary mt-2 d-inline-block">
+            Send Your Parts Enquiry <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-6 offset-lg-1">
+          <div class="d-flex flex-column gap-4">
+
+            <div class="order-step">
+              <div class="order-step-num">1</div>
+              <div class="order-step-body">
+                <h5>Send Us the Part Reference</h5>
+                <p>
+                  Share the part number, machine model, or a description of what
+                  you need. A photo of the failed part is also fine — we will
+                  identify it from our Krones, KHS, FESTO, or Regina records.
+                </p>
+              </div>
+            </div>
+
+            <div class="order-step">
+              <div class="order-step-num">2</div>
+              <div class="order-step-body">
+                <h5>We Confirm Stock &amp; Quote</h5>
+                <p>
+                  Our parts team checks in-country availability and quotes you
+                  on price, lead time, and delivery. If it is not in our Ruiru
+                  warehouse, we source directly from the manufacturer.
+                </p>
+              </div>
+            </div>
+
+            <div class="order-step">
+              <div class="order-step-num">3</div>
+              <div class="order-step-body">
+                <h5>Dispatch &amp; Delivery</h5>
+                <p>
+                  Same-day dispatch for in-stock items (Nairobi orders placed
+                  before noon). Upcountry and Uganda deliveries via courier.
+                  Installation support available on request.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2>Can't Find the Part? We'll Source It.</h2>
+          <p>
+            Our catalogue represents what we commonly stock — but our network
+            reaches directly to Krones, KHS, FESTO, and Regina. If you need a
+            part that is not listed, send us the reference and we will find it.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="{% url 'contact' %}" class="btn-cta-white">
+            Send a Parts Enquiry <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

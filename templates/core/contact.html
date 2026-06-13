@@ -1,0 +1,675 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | CET Industrial Ltd — Ruiru, Nairobi{% endblock %}
+{% block meta_description %}Contact CET Industrial Ltd — industrial automation engineers based in Ruiru, Nairobi. Spare parts enquiries, project quotes, and 24/7 emergency breakdown support across Kenya and Uganda.{% endblock %}
+
+{% block content %}
+
+  <!-- ========== PAGE HERO ========== -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="eyebrow">Get in Touch</span>
+          <h1>Talk to Our<br>Engineering Team.</h1>
+          <p class="mt-3" style="font-size:1.05rem;">
+            Whether you need a project quote, a spare part, or emergency
+            breakdown support — contact the team at our Ruiru office and
+            we will respond within one business day.
+          </p>
+        </div>
+      </div>
+      <nav aria-label="breadcrumb" class="mt-4">
+        <ol class="breadcrumb" style="background:none;padding:0;font-size:0.8rem;">
+          <li class="breadcrumb-item">
+            <a href="{% url 'home' %}" style="color:var(--grey);text-decoration:none;">Home</a>
+          </li>
+          <li class="breadcrumb-item active" style="color:var(--orange);">Contact</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========== EMERGENCY BANNER ========== -->
+  <div style="background:var(--navy);padding:1rem 0;border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="emergency-banner">
+        <i class="bi bi-telephone-fill eb-icon"></i>
+        <div class="eb-body">
+          <h4>24/7 Emergency Breakdown Support</h4>
+          <p>Production line down? Call our emergency line — available around the clock for contract clients and critical breakdowns.</p>
+        </div>
+        <a href="tel:+254202603413" class="eb-number">
+          +254 202 603 413
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CONTACT FORM + INFO ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- LEFT — Enquiry form -->
+        <div class="col-lg-7">
+
+          <span class="eyebrow">Send an Enquiry</span>
+          <h2 class="section-heading">How Can We Help?</h2>
+          <hr class="heading-rule">
+
+          <!-- Response time indicator -->
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="response-badge">
+              <span class="green-dot"></span>
+              Team online — typical reply within 4 hours
+            </span>
+          </div>
+
+          <!-- Subject quick-select -->
+          <p class="form-label-cet mb-2">What is your enquiry about?</p>
+          <div class="subject-pills" id="subjectPills">
+            <span class="subject-pill" data-value="automation">Industrial Automation</span>
+            <span class="subject-pill" data-value="spare_parts">Spare Parts</span>
+            <span class="subject-pill" data-value="plc">PLC Programming</span>
+            <span class="subject-pill" data-value="robots">Industrial Robots</span>
+            <span class="subject-pill" data-value="maintenance">Maintenance Contract</span>
+            <span class="subject-pill" data-value="general">General Enquiry</span>
+          </div>
+
+          <!-- Django form -->
+          <div class="contact-card">
+            <form method="POST" action="{% url 'contact' %}" novalidate>
+              {% csrf_token %}
+
+              <div class="row g-3">
+
+                <div class="col-sm-6">
+                  <label class="form-label-cet" for="{{ form.name.id_for_label }}">
+                    Full Name <span class="required">*</span>
+                  </label>
+                  {{ form.name }}
+                  {% if form.name.errors %}
+                    <div class="text-danger mt-1" style="font-size:0.8rem;">
+                      {{ form.name.errors|join:", " }}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-sm-6">
+                  <label class="form-label-cet" for="{{ form.company.id_for_label }}">
+                    Company / Organisation
+                  </label>
+                  {{ form.company }}
+                </div>
+
+                <div class="col-sm-6">
+                  <label class="form-label-cet" for="{{ form.email.id_for_label }}">
+                    Email Address <span class="required">*</span>
+                  </label>
+                  {{ form.email }}
+                  {% if form.email.errors %}
+                    <div class="text-danger mt-1" style="font-size:0.8rem;">
+                      {{ form.email.errors|join:", " }}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-sm-6">
+                  <label class="form-label-cet" for="{{ form.phone.id_for_label }}">
+                    Phone / WhatsApp
+                  </label>
+                  {{ form.phone }}
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label-cet" for="{{ form.subject.id_for_label }}">
+                    Subject <span class="required">*</span>
+                  </label>
+                  {{ form.subject }}
+                  {% if form.subject.errors %}
+                    <div class="text-danger mt-1" style="font-size:0.8rem;">
+                      {{ form.subject.errors|join:", " }}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label-cet" for="{{ form.message.id_for_label }}">
+                    Message <span class="required">*</span>
+                  </label>
+                  {{ form.message }}
+                  {% if form.message.errors %}
+                    <div class="text-danger mt-1" style="font-size:0.8rem;">
+                      {{ form.message.errors|join:", " }}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-12">
+                  <div style="font-size:0.78rem;color:var(--grey-dark);margin-bottom:1rem;">
+                    <i class="bi bi-lock-fill me-1 text-orange"></i>
+                    Your information is used only to respond to your enquiry and is never shared with third parties.
+                  </div>
+                  <button type="submit" class="btn-cet-primary w-100">
+                    Send Enquiry <i class="bi bi-arrow-right ms-2"></i>
+                  </button>
+                </div>
+
+              </div>
+
+            </form>
+          </div><!-- /contact-card -->
+
+        </div><!-- /col left -->
+
+        <!-- RIGHT — Contact info panel -->
+        <div class="col-lg-5">
+
+          <div class="contact-info-panel">
+
+            <h3>Kenya Headquarters</h3>
+            <p class="panel-sub">
+              Our main office — engineers, parts warehouse, and
+              technical support all based here in Ruiru, Nairobi.
+            </p>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">Address</span>
+                <span class="ci-value">
+                  Eastern Bypass, Ruiru<br>
+                  Nairobi, Kenya
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">Phone</span>
+                <span class="ci-value">
+                  <a href="tel:+254202603413">+254 202 603 413</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-whatsapp"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">WhatsApp</span>
+                <span class="ci-value">
+                  <a href="https://wa.me/254202603413" target="_blank" rel="noopener">
+                    +254 202 603 413
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">Email</span>
+                <span class="ci-value">
+                  <a href="mailto:info@cet.co.ke">info@cet.co.ke</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-clock-fill"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">Office Hours</span>
+                <span class="ci-value">
+                  Mon – Fri: 8:00 AM – 5:30 PM EAT<br>
+                  <span style="color:var(--orange);font-size:0.8rem;">
+                    24/7 emergency line available
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <hr class="contact-panel-divider">
+
+            <p class="eyebrow mb-3">Other Offices</p>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-building"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">Uganda Office</span>
+                <span class="ci-value">
+                  Kampala, Uganda<br>
+                  <a href="mailto:uganda@cet-industrial.co.ke">uganda@cet-industrial.co.ke</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="ci-icon"><i class="bi bi-building"></i></div>
+              <div class="ci-body">
+                <span class="ci-label">Germany (HQ)</span>
+                <span class="ci-value">
+                  Germany<br>
+                  <a href="mailto:info@cet-industrial.de">info@cet-industrial.de</a>
+                </span>
+              </div>
+            </div>
+
+            <hr class="contact-panel-divider">
+
+            <!-- Quick links -->
+            <p class="eyebrow mb-3">Quick Links</p>
+            <div class="d-flex flex-column gap-2">
+              <a href="{% url 'products' %}"
+                 style="font-size:0.875rem;color:var(--grey);text-decoration:none;
+                        display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;">
+                <i class="bi bi-box-seam text-orange"></i>
+                Browse Spare Parts Catalogue
+              </a>
+              <a href="{% url 'services' %}"
+                 style="font-size:0.875rem;color:var(--grey);text-decoration:none;
+                        display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;">
+                <i class="bi bi-gear-fill text-orange"></i>
+                View Our Services
+              </a>
+              <a href="{% url 'projects' %}"
+                 style="font-size:0.875rem;color:var(--grey);text-decoration:none;
+                        display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;">
+                <i class="bi bi-briefcase-fill text-orange"></i>
+                See Project Case Studies
+              </a>
+            </div>
+
+          </div><!-- /contact-info-panel -->
+
+        </div><!-- /col right -->
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ========== MAP ========== -->
+  <section class="section-light" style="background:#f0f0eb;padding-top:0;">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="map-label-bar">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>
+              <strong>CET Industrial Ltd</strong> —
+              Eastern Bypass, Ruiru, Nairobi, Kenya
+            </span>
+          </div>
+          <div class="map-wrapper">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.624822782!2d36.96!3d-1.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMDknMDAuMCJTIDM2wrA1NicwMC4wIkU!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="CET Industrial Ltd — Eastern Bypass, Ruiru, Nairobi">
+            </iframe>
+          </div>
+          <div style="padding:0.75rem 1.25rem;background:var(--white);border:1px solid #e0e0d8;
+                      border-top:none;font-size:0.8rem;color:var(--grey-dark);
+                      display:flex;align-items:center;gap:0.5rem;">
+            <i class="bi bi-info-circle"></i>
+            Located along the Eastern Bypass, Ruiru — approximately 25 km from Nairobi CBD.
+            Ample parking available on-site.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BRANCH CONTACTS ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">All Offices</span>
+          <h2 class="section-heading">Find the Right Office</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            For most enquiries, the Kenya office is your first point of
+            contact. For Uganda-specific projects, reach our Kampala team
+            directly. European parts sourcing and technical escalations go
+            through our German headquarters.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Kenya -->
+        <div class="col-md-4">
+          <div style="background:var(--navy);border:1px solid rgba(244,124,32,0.3);
+                      border-radius:3px;padding:2rem;height:100%;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
+              <div>
+                <span class="eyebrow" style="margin-bottom:0.25rem;">East Africa HQ</span>
+                <h4 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;
+                           color:var(--white);margin:0;">Kenya</h4>
+              </div>
+              <span class="branch-tag">HQ</span>
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Address</span>
+                  <span class="ci-value">Eastern Bypass, Ruiru, Nairobi</span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-telephone-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Phone</span>
+                  <span class="ci-value"><a href="tel:+254202603413">+254 202 603 413</a></span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Email</span>
+                  <span class="ci-value">
+                    <a href="mailto:info@cet.co.ke">info@cet.co.ke</a>
+                  </span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-clock-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Hours</span>
+                  <span class="ci-value">Mon–Fri 8:00 AM – 5:30 PM EAT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uganda -->
+        <div class="col-md-4">
+          <div style="background:var(--steel);border:1px solid var(--border);
+                      border-radius:3px;padding:2rem;height:100%;">
+            <div style="margin-bottom:1rem;">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">Regional Office</span>
+              <h4 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;
+                         color:var(--white);margin:0;">Uganda</h4>
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Address</span>
+                  <span class="ci-value">Kampala, Uganda</span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Email</span>
+                  <span class="ci-value">
+                    <a href="mailto:uganda@cet-industrial.co.ke">uganda@cet-industrial.co.ke</a>
+                  </span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-clock-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Hours</span>
+                  <span class="ci-value">Mon–Fri 8:00 AM – 5:30 PM EAT</span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-info-circle-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Serves</span>
+                  <span class="ci-value">Uganda Breweries &amp; regional FMCG manufacturers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Germany -->
+        <div class="col-md-4">
+          <div style="background:var(--steel);border:1px solid var(--border);
+                      border-radius:3px;padding:2rem;height:100%;">
+            <div style="margin-bottom:1rem;">
+              <span class="eyebrow" style="margin-bottom:0.25rem;">Founding Headquarters</span>
+              <h4 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;
+                         color:var(--white);margin:0;">Germany</h4>
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Email</span>
+                  <span class="ci-value">
+                    <a href="mailto:info@cet-industrial.de">info@cet-industrial.de</a>
+                  </span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-clock-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Hours</span>
+                  <span class="ci-value">Mon–Fri 8:00 AM – 5:00 PM CET</span>
+                </div>
+              </div>
+              <div class="contact-info-item" style="margin:0;">
+                <div class="ci-icon"><i class="bi bi-info-circle-fill"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Role</span>
+                  <span class="ci-value">
+                    Engineering R&amp;D, European parts sourcing,
+                    and technical escalation support
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section-light" style="background:#f0f0eb;">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7">
+          <span class="eyebrow">Common Questions</span>
+          <h2 class="section-heading">Frequently Asked</h2>
+          <hr class="heading-rule">
+
+          <div id="faqAccordion">
+
+            <div class="faq-item open">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <h5>How quickly can you respond to a parts enquiry?</h5>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                For in-stock items at our Ruiru warehouse, we can confirm
+                availability and price within the same business day — often
+                within hours. For items not in local stock, we revert within
+                24 hours with a lead time and price from the manufacturer.
+                Same-day dispatch is available for Nairobi orders placed
+                before noon.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <h5>Do you supply parts outside Kenya?</h5>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Yes. We regularly supply parts to Uganda via our Kampala office
+                and can arrange courier delivery to Tanzania, Rwanda, and other
+                East African countries. For large orders, we can arrange freight.
+                Contact us with your delivery location and we will advise on the
+                best logistics option.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <h5>Can you work within our plant's maintenance shutdown window?</h5>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Yes — this is standard for our brewery and FMCG clients. We plan
+                all installations around agreed shutdown windows and treat the
+                timeline as a hard deadline. We will mobilise additional engineers
+                where necessary to meet the schedule. Tell us your window during
+                the quoting stage and we will plan accordingly.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <h5>How do I know the parts are genuine OEM and not counterfeit?</h5>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                All parts we supply come with manufacturer documentation and
+                full traceability. We are an authorised FESTO distributor and
+                an authorised Regina partner — which means we source directly
+                from the manufacturer, not through grey-market channels. For
+                Krones and KHS parts, we work with the manufacturers' official
+                spare parts division. We can provide certificates of conformity
+                on request.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <h5>Do you offer maintenance contracts for plants not previously worked on?</h5>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Yes. We typically begin with a paid site survey and equipment
+                audit — which gives us a full picture of your installed base,
+                condition, and risk areas. From that we propose a tailored
+                maintenance contract with defined scope, response times, and
+                pricing. This process usually takes 2–3 weeks from initial
+                contact to contract offer.
+              </div>
+            </div>
+
+          </div><!-- /faqAccordion -->
+
+        </div>
+
+        <div class="col-lg-4 offset-lg-1 mt-5 mt-lg-0">
+          <div style="position:sticky;top:6rem;">
+            <div style="background:var(--navy);border:1px solid var(--border);
+                        border-radius:3px;padding:2rem;">
+              <span class="eyebrow mb-3 d-block">Still have questions?</span>
+              <p style="color:var(--grey);font-size:0.9rem;margin-bottom:1.5rem;">
+                Our team is happy to answer any technical or procurement question
+                before you commit to an enquiry form.
+              </p>
+              <div class="d-flex flex-column gap-3">
+                <a href="tel:+254202603413"
+                   style="display:flex;align-items:center;gap:0.75rem;
+                          color:var(--white);text-decoration:none;font-size:0.9rem;">
+                  <i class="bi bi-telephone-fill text-orange"></i>
+                  Call +254 202 603 413
+                </a>
+                <a href="https://wa.me/254202603413" target="_blank" rel="noopener"
+                   style="display:flex;align-items:center;gap:0.75rem;
+                          color:var(--white);text-decoration:none;font-size:0.9rem;">
+                  <i class="bi bi-whatsapp text-orange"></i>
+                  WhatsApp Us
+                </a>
+                <a href="mailto:info@cet.co.ke"
+                   style="display:flex;align-items:center;gap:0.75rem;
+                          color:var(--white);text-decoration:none;font-size:0.9rem;">
+                  <i class="bi bi-envelope-fill text-orange"></i>
+                  info@cet.co.ke
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2>Your Production Line Deserves a Reliable Partner.</h2>
+          <p>
+            Send us your requirement today — automation scope, parts list,
+            or breakdown description — and our engineers will respond with
+            a clear, actionable recommendation within one business day.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"
+             class="btn-cta-white">
+            Back to Top &amp; Enquire <i class="bi bi-arrow-up ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // ── FAQ accordion ──
+  function toggleFaq(questionEl) {
+    const item = questionEl.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Subject pill → select sync ──
+  document.addEventListener('DOMContentLoaded', function () {
+    const pills = document.querySelectorAll('.subject-pill');
+    const select = document.querySelector('select[name="subject"]');
+
+    if (!pills.length || !select) return;
+
+    // Sync pill state on page load (handles validation re-render)
+    const currentVal = select.value;
+    pills.forEach(pill => {
+      if (pill.dataset.value === currentVal) {
+        pill.classList.add('selected');
+      }
+    });
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', function () {
+        pills.forEach(p => p.classList.remove('selected'));
+        this.classList.add('selected');
+        select.value = this.dataset.value;
+      });
+    });
+
+    // Keep pills in sync if select is changed directly
+    select.addEventListener('change', function () {
+      pills.forEach(p => {
+        p.classList.toggle('selected', p.dataset.value === this.value);
+      });
+    });
+  });
+</script>
+{% endblock %}

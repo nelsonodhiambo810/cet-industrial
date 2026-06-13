@@ -1,0 +1,546 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | CET Industrial Ltd — 50 Years of Industrial Engineering{% endblock %}
+{% block meta_description %}Learn about CET Industrial Ltd — founded in Germany in 1974, operating in Kenya since 2011. Industrial automation, robotics, and engineering solutions for East Africa's manufacturing sector.{% endblock %}
+
+{% block content %}
+
+  <!-- ========== PAGE HERO ========== -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="eyebrow">Who We Are</span>
+          <h1>Built on German Engineering.<br>Rooted in East Africa.</h1>
+          <p class="mt-3" style="font-size:1.05rem;">
+            Five decades of precision engineering — from a workshop in Germany
+            to factories across Kenya and Uganda. CET Industrial is the technical
+            partner that serious manufacturers call first.
+          </p>
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mt-4">
+        <ol class="breadcrumb" style="background:none; padding:0; font-size:0.8rem;">
+          <li class="breadcrumb-item">
+            <a href="{% url 'home' %}" style="color:var(--grey); text-decoration:none;">Home</a>
+          </li>
+          <li class="breadcrumb-item active" style="color:var(--orange);">About Us</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========== COMPANY OVERVIEW ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="section-heading">From Germany to the Heart of East African Industry</h2>
+          <hr class="heading-rule">
+
+          <p>
+            CET Industrial Ltd was founded in <strong>1974 in Germany</strong> with a single
+            mandate: deliver engineering solutions that factories can depend on — not
+            just at installation, but for decades of continuous operation.
+          </p>
+          <p>
+            Recognising the rapid industrialisation of East Africa, the company
+            established its <strong>Kenya branch in 2011</strong>, based along the Eastern
+            Bypass in Ruiru, Nairobi — strategically positioned to serve the
+            region's growing manufacturing, food &amp; beverage, and packaging sectors.
+          </p>
+          <p>
+            Today, CET Industrial operates across <strong>Kenya, Germany, and Uganda</strong>,
+            providing industrial automation, PLC programming, robotic integration,
+            conveyor systems, and a comprehensive catalogue of OEM spare parts — stocked
+            locally so your production line never waits on an international shipment.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="{% url 'services' %}" class="btn-cet-primary">
+              Our Services <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a href="{% url 'contact' %}" class="btn-cet-outline"
+               style="color:var(--navy); border-color:rgba(13,27,42,0.3);">
+              Contact Us
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <!-- Founding stat highlight -->
+          <div class="founding-stat">
+            <div class="f-year">1974</div>
+            <div class="f-label">
+              <strong>Founded in Germany</strong>
+              Over 50 years of continuous industrial engineering operation —
+              spanning three countries and hundreds of client installations.
+            </div>
+          </div>
+
+          <!-- Quick facts grid -->
+          <div class="row g-3">
+            <div class="col-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.25rem;">
+                <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--orange);line-height:1;">2011</div>
+                <div style="font-size:0.8rem;color:#4a5568;margin-top:0.35rem;">Kenya branch established</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.25rem;">
+                <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--orange);line-height:1;">3</div>
+                <div style="font-size:0.8rem;color:#4a5568;margin-top:0.35rem;">Country offices: KE · DE · UG</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.25rem;">
+                <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--orange);line-height:1;">200+</div>
+                <div style="font-size:0.8rem;color:#4a5568;margin-top:0.35rem;">Installations completed</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--light);border:1px solid #e0e0d8;border-radius:3px;padding:1.25rem;">
+                <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--orange);line-height:1;">24/7</div>
+                <div style="font-size:0.8rem;color:#4a5568;margin-top:0.35rem;">Technical support coverage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TIMELINE ========== -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <span class="eyebrow">Company History</span>
+          <h2 class="section-heading light">Five Decades of Engineering Progress</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            From a specialist engineering firm in Germany to one of East Africa's
+            most trusted industrial automation partners — the CET story is one of
+            consistent growth, technical investment, and proximity to the clients
+            we serve.
+          </p>
+        </div>
+
+        <div class="col-lg-6 offset-lg-1">
+
+          <div class="timeline-item">
+            <div class="timeline-year">1974</div>
+            <h4 style="color:var(--light);font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.4rem;">
+              Founded in Germany
+            </h4>
+            <p style="color:var(--grey);font-size:0.9rem;margin:0;">
+              CET Industrial established in Germany as a specialist mechanical and
+              electrical engineering firm, focusing on conveyor systems and industrial
+              drive technology for European manufacturers.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">1990s</div>
+            <h4 style="color:var(--light);font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.4rem;">
+              Automation Expansion
+            </h4>
+            <p style="color:var(--grey);font-size:0.9rem;margin:0;">
+              As PLC and SCADA technology matured, CET broadened its service portfolio
+              to include full industrial automation design, programming, and commissioning
+              — partnering with FESTO for pneumatic systems distribution.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2000s</div>
+            <h4 style="color:var(--light);font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.4rem;">
+              Robotics &amp; Advanced Automation
+            </h4>
+            <p style="color:var(--grey);font-size:0.9rem;margin:0;">
+              Integration of industrial robotic systems into CET's service offering,
+              serving food, beverage, and packaging clients with palletising, pick-and-place,
+              and collaborative robot deployments.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2011</div>
+            <h4 style="color:var(--light);font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.4rem;">
+              Kenya Branch — Ruiru, Nairobi
+            </h4>
+            <p style="color:var(--grey);font-size:0.9rem;margin:0;">
+              CET Industrial opens its East Africa headquarters along the Eastern Bypass
+              in Ruiru, Nairobi — bringing German-standard automation and locally-stocked
+              Krones, KHS, and FESTO parts to Kenyan manufacturers for the first time.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">2015+</div>
+            <h4 style="color:var(--light);font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.4rem;">
+              Uganda Branch &amp; Regional Growth
+            </h4>
+            <p style="color:var(--grey);font-size:0.9rem;margin:0;">
+              Expanded into Uganda to serve Uganda Breweries Ltd and regional FMCG
+              manufacturers. CET now operates the largest in-country stock of Krones
+              and KHS spare parts in East Africa.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-year">Today</div>
+            <h4 style="color:var(--light);font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.4rem;">
+              East Africa's Industrial Engineering Partner
+            </h4>
+            <p style="color:var(--grey);font-size:0.9rem;margin:0;">
+              Three active branches, 24/7 support, over 200 completed projects, and a
+              growing team of certified engineers — CET Industrial continues to set
+              the standard for industrial automation across East Africa.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VISION / MISSION / VALUES ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">What Drives Us</span>
+          <h2 class="section-heading">Vision, Mission &amp; Values</h2>
+          <hr class="heading-rule">
+        </div>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="value-card">
+            <div class="value-number">01</div>
+            <h3>Our Vision</h3>
+            <p>
+              To be the most trusted industrial engineering partner across East and
+              Central Africa — the company that manufacturers call first when
+              uptime, precision, and reliability are non-negotiable.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="value-card">
+            <div class="value-number">02</div>
+            <h3>Our Mission</h3>
+            <p>
+              To deliver German-standard automation, robotics, and spare parts
+              solutions to East African manufacturers — with the speed of a local
+              partner and the technical depth of a global engineering firm.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="value-card">
+            <div class="value-number">03</div>
+            <h3>Our Values</h3>
+            <p>
+              <strong>Precision</strong> — we engineer to spec, not to estimate.<br>
+              <strong>Reliability</strong> — we deliver on time, every time.<br>
+              <strong>Proximity</strong> — local engineers, local stock, local support.<br>
+              <strong>Integrity</strong> — only genuine OEM parts, honest assessments.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BRANCHES ========== -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Our Offices</span>
+          <h2 class="section-heading light">Three Countries. One Standard.</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            Whether your plant is in Nairobi, Kampala, or you're sourcing from our
+            German headquarters — you reach the same engineering team, the same
+            quality standard, and the same commitment to keeping your production running.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Kenya — HQ -->
+        <div class="col-md-6 col-lg-4">
+          <div class="branch-card hq">
+            <h3>Kenya</h3>
+            <span class="branch-country">East Africa Headquarters</span>
+            <div class="branch-detail">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Eastern Bypass, Ruiru<br>Nairobi, Kenya</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-telephone-fill"></i>
+              <span>+254 202 603 413</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-envelope-fill"></i>
+              <span>kenya@cet-industrial.co.ke</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-clock-fill"></i>
+              <span>Mon – Fri: 8:00 AM – 5:30 PM EAT</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-star-fill"></i>
+              <span>In-country spare parts warehouse<br>24/7 emergency breakdown support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Germany -->
+        <div class="col-md-6 col-lg-4">
+          <div class="branch-card">
+            <h3>Germany</h3>
+            <span class="branch-country">Founding Headquarters</span>
+            <div class="branch-detail">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Germany</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-envelope-fill"></i>
+              <span>info@cet-industrial.de</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-clock-fill"></i>
+              <span>Mon – Fri: 8:00 AM – 5:00 PM CET</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-info-circle-fill"></i>
+              <span>Engineering design &amp; R&D centre<br>
+              European parts sourcing &amp; procurement</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uganda -->
+        <div class="col-md-6 col-lg-4">
+          <div class="branch-card">
+            <h3>Uganda</h3>
+            <span class="branch-country">Regional Office</span>
+            <div class="branch-detail">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Kampala, Uganda</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-envelope-fill"></i>
+              <span>uganda@cet-industrial.co.ke</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-clock-fill"></i>
+              <span>Mon – Fri: 8:00 AM – 5:30 PM EAT</span>
+            </div>
+            <div class="branch-detail">
+              <i class="bi bi-info-circle-fill"></i>
+              <span>Serving Uganda Breweries Ltd<br>
+              and regional FMCG manufacturers</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TECHNOLOGY PARTNERS ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Certified Partnerships</span>
+          <h2 class="section-heading">Brands We Stand Behind</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            CET Industrial distributes, stocks, and services only from
+            manufacturers we are formally authorised to represent — because
+            our clients' uptime depends on the integrity of every component
+            we supply.
+          </p>
+        </div>
+      </div>
+
+      <div class="partner-row">
+        <div class="partner-logo-box">
+          <span class="partner-logo-text">FESTO</span>
+        </div>
+        <div class="partner-info">
+          <span class="partner-type-tag">Authorised Distributor</span>
+          <h4>FESTO AG &amp; Co. KG</h4>
+          <p>
+            CET Industrial is an authorised FESTO distributor for East Africa,
+            stocking the full range of pneumatic cylinders, directional control valves,
+            FRL units, air preparation equipment, and electric drives. FESTO engineering
+            support is available through our Nairobi team for system sizing, specification,
+            and installation.
+          </p>
+        </div>
+      </div>
+
+      <div class="partner-row">
+        <div class="partner-logo-box">
+          <span class="partner-logo-text" style="font-size:1.2rem;">Regina</span>
+        </div>
+        <div class="partner-info">
+          <span class="partner-type-tag">Authorised Partner</span>
+          <h4>Regina Catene Calibrate S.p.A.</h4>
+          <p>
+            As an authorised Regina partner, CET Industrial supplies precision conveyor
+            chains, drive chains, and sprockets for food, beverage, and packaging
+            applications. Regina chains are engineered for high-speed production
+            environments and comply with international quality standards.
+          </p>
+        </div>
+      </div>
+
+      <div class="partner-row">
+        <div class="partner-logo-box">
+          <span class="partner-logo-text" style="font-size:1.1rem;">Krones</span>
+        </div>
+        <div class="partner-info">
+          <span class="partner-type-tag">Spare Parts Stockist</span>
+          <h4>Krones AG</h4>
+          <p>
+            CET Industrial maintains in-country stock of genuine Krones spare parts
+            for filling, labelling, and packaging machinery — the same components
+            used on the original production lines at Kenya Breweries and other major
+            beverage plants. No waiting weeks for a European shipment.
+          </p>
+        </div>
+      </div>
+
+      <div class="partner-row">
+        <div class="partner-logo-box">
+          <span class="partner-logo-text" style="font-size:1.35rem;">KHS</span>
+        </div>
+        <div class="partner-info">
+          <span class="partner-type-tag">Spare Parts Stockist</span>
+          <h4>KHS GmbH</h4>
+          <p>
+            Genuine KHS parts for bottling, filling, and packaging lines — stocked
+            and available for immediate dispatch from our Ruiru warehouse. CET's
+            engineers are trained on KHS machine architectures and provide
+            installation and commissioning support.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== TEAM STRUCTURE ========== -->
+  <section class="section-steel">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Our Team</span>
+          <h2 class="section-heading light">The Engineers Behind the Work</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            CET Industrial's team combines German-trained engineering principals
+            with locally-qualified technicians who know East African plants,
+            infrastructure, and operating conditions — a combination no European
+            contractor flying in can match.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-3 justify-content-center">
+
+        <div class="col-6 col-md-3">
+          <div class="team-role-card">
+            <div class="team-role-avatar">
+              <i class="bi bi-person-badge"></i>
+            </div>
+            <h5>Management</h5>
+            <p>Country Directors<br>&amp; Technical Leads</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="team-role-card">
+            <div class="team-role-avatar">
+              <i class="bi bi-cpu"></i>
+            </div>
+            <h5>Automation Engineers</h5>
+            <p>PLC, SCADA &amp;<br>Control Systems</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="team-role-card">
+            <div class="team-role-avatar">
+              <i class="bi bi-tools"></i>
+            </div>
+            <h5>Field Technicians</h5>
+            <p>Installation, Commissioning<br>&amp; Maintenance</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="team-role-card">
+            <div class="team-role-avatar">
+              <i class="bi bi-box-seam"></i>
+            </div>
+            <h5>Parts &amp; Procurement</h5>
+            <p>Warehouse, Sourcing<br>&amp; Logistics</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <p style="font-size:0.875rem; color:var(--grey);">
+          <i class="bi bi-info-circle me-1"></i>
+          We are regularly hiring qualified automation engineers and field technicians.
+          <a href="{% url 'contact' %}" style="color:var(--orange); text-decoration:none;">
+            Send your CV →
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2>Work With an Engineering Team That Shows Up.</h2>
+          <p>
+            No delays waiting for a European engineer to fly in. CET Industrial's
+            team is based in Nairobi and Kampala — ready to be at your plant
+            when it matters.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="{% url 'contact' %}" class="btn-cta-white">
+            Get in Touch <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

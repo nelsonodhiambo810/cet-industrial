@@ -1,0 +1,582 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services | CET Industrial Ltd — Automation, PLC, Robotics, Pneumatics{% endblock %}
+{% block meta_description %}CET Industrial delivers industrial automation, PLC programming, robotic integration, conveyor systems, pneumatics, drive technology and spare parts across Kenya and Uganda.{% endblock %}
+
+{% block content %}
+
+  <!-- ========== PAGE HERO ========== -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="eyebrow">What We Deliver</span>
+          <h1>Engineering Solutions<br>Built for Production.</h1>
+          <p class="mt-3" style="font-size:1.05rem;">
+            From full automation line design to a single pneumatic valve — CET
+            Industrial covers the complete spectrum of industrial engineering
+            services, backed by local engineers and in-country parts stock.
+          </p>
+        </div>
+      </div>
+      <nav aria-label="breadcrumb" class="mt-4">
+        <ol class="breadcrumb" style="background:none;padding:0;font-size:0.8rem;">
+          <li class="breadcrumb-item">
+            <a href="{% url 'home' %}" style="color:var(--grey);text-decoration:none;">Home</a>
+          </li>
+          <li class="breadcrumb-item active" style="color:var(--orange);">Services</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========== SERVICES DETAIL GRID ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Our Services</span>
+          <h2 class="section-heading">Every Service Your Plant Needs</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            Whether you are building a new production line from scratch,
+            upgrading ageing control systems, or sourcing a critical spare part
+            to get a line back up — CET Industrial has the engineers, the stock,
+            and the experience to deliver.
+          </p>
+        </div>
+      </div>
+
+      <!-- DB-driven cards with hardcoded fallback -->
+      {% if services %}
+        <div class="row g-4">
+          {% for svc in services %}
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon">
+                <i class="{{ svc.icon_class }}"></i>
+              </div>
+              <h3>{{ svc.title }}</h3>
+              <p class="sdc-desc">{{ svc.full_description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+      {% else %}
+        <!-- Hardcoded fallback — shown when DB has no Service records yet -->
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-cpu-fill"></i></div>
+              <h3>Industrial Automation</h3>
+              <p class="sdc-desc">
+                End-to-end automation of manufacturing and packaging lines —
+                from feasibility study and system design through to full
+                installation, commissioning, and handover. We work with
+                Siemens, Allen-Bradley, and Omron control platforms.
+              </p>
+              <ul>
+                <li>Production line automation design</li>
+                <li>SCADA and HMI integration</li>
+                <li>Legacy system migration and upgrades</li>
+                <li>Factory Acceptance Testing (FAT)</li>
+                <li>Operator training and documentation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-diagram-3-fill"></i></div>
+              <h3>PLC Programming</h3>
+              <p class="sdc-desc">
+                Certified PLC programming across all major platforms for new
+                installations, control system upgrades, and production
+                optimisation projects. We document everything — your team
+                will understand exactly what runs on your line.
+              </p>
+              <ul>
+                <li>Siemens S7-300, S7-400, S7-1200, S7-1500</li>
+                <li>Allen-Bradley / Rockwell Automation</li>
+                <li>Omron and Mitsubishi platforms</li>
+                <li>Legacy PLC migration and reverse engineering</li>
+                <li>Control panel design and build</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-robot"></i></div>
+              <h3>Industrial Robots</h3>
+              <p class="sdc-desc">
+                Robotic arm integration for palletising, pick-and-place,
+                assembly, and material handling — deployed with full safety
+                guarding, programming, and operator training. We also deploy
+                collaborative robots (cobots) where human-robot interaction
+                is required.
+              </p>
+              <ul>
+                <li>Palletising and de-palletising systems</li>
+                <li>Pick-and-place for packaging lines</li>
+                <li>Collaborative robot (cobot) integration</li>
+                <li>Robot cell design and safety guarding</li>
+                <li>Vision system integration</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-arrows-move"></i></div>
+              <h3>Conveyor Systems</h3>
+              <p class="sdc-desc">
+                Design, supply, fabrication, and installation of belt, roller,
+                chain, and slat conveyor systems for beverage, food, and
+                packaging plants. We stock Regina conveyor chain and
+                sprockets for fast maintenance turnaround.
+              </p>
+              <ul>
+                <li>Belt, roller, and chain conveyor design</li>
+                <li>Accumulation and diversion systems</li>
+                <li>Conveyor speed and flow optimisation</li>
+                <li>Regina chain and sprocket supply</li>
+                <li>Conveyor guarding and safety systems</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-wind"></i></div>
+              <h3>Pneumatics</h3>
+              <p class="sdc-desc">
+                As an authorised FESTO distributor, CET Industrial designs,
+                supplies, and maintains pneumatic systems for manufacturing
+                plants across East Africa — from a single cylinder replacement
+                to full pneumatic circuit design.
+              </p>
+              <ul>
+                <li>FESTO cylinders, valves, and FRL units</li>
+                <li>Pneumatic circuit design and optimisation</li>
+                <li>Air preparation and filtration systems</li>
+                <li>Proportional and servo-pneumatic control</li>
+                <li>Leak detection and system audits</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-gear-wide-connected"></i></div>
+              <h3>Drive Technology</h3>
+              <p class="sdc-desc">
+                Variable speed drives, servo motors, and motor control solutions
+                — supply, installation, parameter configuration, and
+                commissioning. We work with all major drive brands and provide
+                energy efficiency audits for existing motor installations.
+              </p>
+              <ul>
+                <li>Variable speed drive (VSD/VFD) supply and installation</li>
+                <li>Servo motor and servo drive systems</li>
+                <li>Soft starters and motor protection</li>
+                <li>Drive parameter setting and commissioning</li>
+                <li>Energy efficiency audits and reporting</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+              <h3>Electrical Engineering</h3>
+              <p class="sdc-desc">
+                Mechanical and electrical engineering design for new plant
+                installations and upgrades — including control panel build,
+                electrical installation, cable routing, and earthing systems
+                compliant with Kenyan and international standards.
+              </p>
+              <ul>
+                <li>Control panel design, build, and wiring</li>
+                <li>LV electrical installation and cabling</li>
+                <li>Motor control centres (MCC)</li>
+                <li>Earthing and lightning protection</li>
+                <li>Electrical inspection and compliance testing</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-box-seam"></i></div>
+              <h3>Spare Parts Supply</h3>
+              <p class="sdc-desc">
+                In-country stock of genuine OEM spare parts for Krones and KHS
+                packaging lines, FESTO pneumatic components, and Regina
+                conveyor systems — available for same-day dispatch from our
+                Ruiru warehouse. No counterfeit risk. No 6-week shipping wait.
+              </p>
+              <ul>
+                <li>Krones filling and labelling machine parts</li>
+                <li>KHS packaging line components</li>
+                <li>FESTO pneumatic components (full range)</li>
+                <li>Regina conveyor chain and sprockets</li>
+                <li>PLC modules, sensors, and instrumentation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="service-detail-card">
+              <div class="sdc-icon"><i class="bi bi-shield-check"></i></div>
+              <h3>PPE &amp; Safety Equipment</h3>
+              <p class="sdc-desc">
+                Supply of personal protective equipment and industrial safety
+                products for manufacturing environments — sourced from
+                certified suppliers and compliant with Kenya Bureau of Standards
+                and international safety norms.
+              </p>
+              <ul>
+                <li>Hearing protection, safety helmets, gloves</li>
+                <li>Safety footwear and high-visibility apparel</li>
+                <li>Machine guarding and safety fencing</li>
+                <li>Emergency stop systems and safety relays</li>
+                <li>First aid and spill response equipment</li>
+              </ul>
+            </div>
+          </div>
+
+        </div><!-- /row fallback -->
+      {% endif %}
+
+    </div>
+  </section>
+
+  <!-- ========== HOW WE WORK ========== -->
+  <section class="section-light" style="background:#f0f0eb;">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Our Process</span>
+          <h2 class="section-heading">How We Work</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            Every CET engagement follows the same disciplined process —
+            because surprises on a production line are expensive.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+
+        <div class="col-lg">
+          <div class="process-step">
+            <div class="process-step-number">01</div>
+            <h3>Assess</h3>
+            <p>
+              Our engineers visit your plant, assess current systems, identify
+              failure points, and understand your production targets before
+              recommending any solution. No guesswork.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-auto process-connector">
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="col-lg">
+          <div class="process-step">
+            <div class="process-step-number">02</div>
+            <h3>Design</h3>
+            <p>
+              We produce a detailed engineering proposal — scope of work,
+              bill of materials, timeline, and cost — so you know exactly
+              what you are approving before work begins.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-auto process-connector">
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="col-lg">
+          <div class="process-step">
+            <div class="process-step-number">03</div>
+            <h3>Install</h3>
+            <p>
+              Our certified engineers execute to spec — minimising line downtime
+              during installation, testing against agreed acceptance criteria,
+              and commissioning with your team present.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-auto process-connector">
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="col-lg">
+          <div class="process-step">
+            <div class="process-step-number">04</div>
+            <h3>Support</h3>
+            <p>
+              We don't disappear after handover. Maintenance contracts, 24/7
+              breakdown cover, remote diagnostics, and local parts stock ensure
+              your line stays running long after commissioning.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INDUSTRIES SERVED ========== -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Industries</span>
+          <h2 class="section-heading light">Who We Work With</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            CET Industrial's client base spans the key manufacturing sectors
+            of East Africa — any plant where precision engineering and minimal
+            downtime are critical.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="industry-card">
+            <i class="bi bi-cup-straw industry-icon"></i>
+            <h4>Brewing &amp; Beverages</h4>
+            <p>
+              Filling lines, pasteurisers, labellers, and packaging systems
+              for breweries and soft drink manufacturers across East Africa.
+            </p>
+            <div class="client-note">
+              Clients: Kenya Breweries · Uganda Breweries
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="industry-card">
+            <i class="bi bi-egg-fried industry-icon"></i>
+            <h4>Food Processing</h4>
+            <p>
+              Hygienic automation for food processing lines — conveyors,
+              dosing systems, metal detectors, and compliance with food safety
+              standards.
+            </p>
+            <div class="client-note">
+              HACCP-compatible installations
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="industry-card">
+            <i class="bi bi-box2-fill industry-icon"></i>
+            <h4>Packaging &amp; FMCG</h4>
+            <p>
+              High-speed packaging line automation, case erectors, fillers,
+              sealers, and end-of-line palletising for consumer goods
+              manufacturers.
+            </p>
+            <div class="client-note">
+              Krones &amp; KHS line specialists
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="industry-card">
+            <i class="bi bi-building-gear industry-icon"></i>
+            <h4>General Manufacturing</h4>
+            <p>
+              Automation and electrical engineering for cement, chemicals,
+              plastics, textiles, and heavy industry — wherever a production
+              process needs to run reliably.
+            </p>
+            <div class="client-note">
+              Multi-sector engineering capability
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAINTENANCE CONTRACTS ========== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <span class="eyebrow">Ongoing Support</span>
+          <h2 class="section-heading">Maintenance &amp; Service Contracts</h2>
+          <hr class="heading-rule">
+          <p class="text-muted">
+            A breakdown at 2 AM on a Saturday does not care about business
+            hours. CET Industrial's maintenance contracts give your plant
+            priority access to our engineering team, agreed response times,
+            and scheduled preventive maintenance — so breakdowns become
+            the exception, not the rule.
+          </p>
+          <a href="{% url 'contact' %}" class="btn-cet-primary mt-3 d-inline-block">
+            Enquire About a Contract <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="maintenance-banner">
+            <h3>What a CET Maintenance Contract Includes</h3>
+            <div class="mt-3">
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Scheduled preventive maintenance visits — monthly or quarterly</span>
+              </div>
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Priority emergency response — guaranteed call-out times</span>
+              </div>
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>24/7 remote technical support line</span>
+              </div>
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Preferential pricing on spare parts and labour</span>
+              </div>
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Condition monitoring and equipment health reporting</span>
+              </div>
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Annual thermographic electrical inspection</span>
+              </div>
+              <div class="maintenance-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Dedicated account engineer who knows your plant</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TECHNICAL CAPABILITIES ========== -->
+  <section class="section-steel">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow">Technical Depth</span>
+          <h2 class="section-heading light">Platforms &amp; Certifications</h2>
+          <hr class="heading-rule">
+          <p style="color:var(--grey);">
+            Our engineers hold certifications and working experience across the
+            major industrial control, drive, and automation platforms used in
+            East African manufacturing.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="capability-group">
+            <span class="capability-group-label">PLC Platforms</span>
+            <div class="capability-tags">
+              <span class="capability-tag">Siemens S7-300</span>
+              <span class="capability-tag">Siemens S7-400</span>
+              <span class="capability-tag">Siemens S7-1200</span>
+              <span class="capability-tag">Siemens S7-1500</span>
+              <span class="capability-tag">Allen-Bradley</span>
+              <span class="capability-tag">Omron</span>
+              <span class="capability-tag">Mitsubishi</span>
+              <span class="capability-tag">Schneider Electric</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="capability-group">
+            <span class="capability-group-label">Software &amp; SCADA</span>
+            <div class="capability-tags">
+              <span class="capability-tag">TIA Portal</span>
+              <span class="capability-tag">Step 7</span>
+              <span class="capability-tag">WinCC</span>
+              <span class="capability-tag">FactoryTalk</span>
+              <span class="capability-tag">Wonderware</span>
+              <span class="capability-tag">LabVIEW</span>
+              <span class="capability-tag">AutoCAD Electrical</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="capability-group">
+            <span class="capability-group-label">Drive &amp; Motion</span>
+            <div class="capability-tags">
+              <span class="capability-tag">Siemens Sinamics</span>
+              <span class="capability-tag">ABB Drives</span>
+              <span class="capability-tag">Danfoss</span>
+              <span class="capability-tag">Schneider Altivar</span>
+              <span class="capability-tag">SEW Eurodrive</span>
+              <span class="capability-tag">Servo Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="capability-group">
+            <span class="capability-group-label">Standards &amp; Compliance</span>
+            <div class="capability-tags">
+              <span class="capability-tag">IEC 61131-3</span>
+              <span class="capability-tag">DIN Standards</span>
+              <span class="capability-tag">ISO 9001</span>
+              <span class="capability-tag">KEBS Compliance</span>
+              <span class="capability-tag">CE Marking</span>
+              <span class="capability-tag">Machinery Directive</span>
+              <span class="capability-tag">HACCP Compatible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2>Tell Us What Your Plant Needs.</h2>
+          <p>
+            Send us your requirement — automation scope, parts list, or just
+            a description of the problem — and our engineers will respond
+            with a clear technical recommendation within one business day.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <a href="{% url 'contact' %}" class="btn-cta-white">
+            Request a Quote <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
